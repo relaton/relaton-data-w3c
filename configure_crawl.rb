@@ -14,11 +14,11 @@ require "w3c_api/hal"
 # api.w3.org is fronted by Cloudflare, whose rate limiting is bimodal: a crawl
 # either never trips it or trips it and stays banned. A ban is not recoverable
 # here — `crawler.rb` wipes `data/` first, so `Relaton::W3c::DataFetcher` aborts
-# rather than commit a half-crawled corpus as a mass deletion. Both knobs below
+# rather than commit a half-crawled corpus as a mass deletion. The knobs below
 # therefore aim at not tripping the limiter in the first place, which is the
 # only outcome that saves a run.
 #
-# Both are `relaton`'s own environment variables, and both are read per crawl.
+# All are `relaton`'s own environment variables, and all are read per crawl.
 # See run 33435903404, which lost a crawl to a ban 14 minutes in.
 #
 module ConfigureCrawl
@@ -31,12 +31,10 @@ module ConfigureCrawl
                "(+https://github.com/relaton/relaton-data-w3c) " \
                "#{W3cApi::Hal::DEFAULT_USER_AGENT}".freeze
 
-  # One worker fewer than `DEFAULT_CONCURRENCY`. Four is the top of the range
-  # that has survived: of the crawls since the governor landed on 2026-08-20,
-  # seven finished in ~1h30m with zero throttled responses and two were banned
-  # outright. Three costs roughly half an hour of wall clock on a healthy run,
-  # against a 6-hour Actions cap.
+  # One worker fewer than `DEFAULT_CONCURRENCY`.
   CONCURRENCY = "3"
+
+  GAP = "0.15"
 
   # Defaults only. An operator who sets one of these — by hand, or through the
   # shared crawler workflow's `fetch-command`, which is spliced into a `run:`
@@ -44,6 +42,7 @@ module ConfigureCrawl
   DEFAULTS = {
     W3cApi::Hal::USER_AGENT_ENV_VAR => USER_AGENT,
     "RELATON_W3C_FETCH_CONCURRENCY" => CONCURRENCY,
+    "RELATON_W3C_GAP" => GAP,
   }.freeze
 
   #

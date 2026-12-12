@@ -55,24 +55,34 @@ which also matched the Ruby files beside it. Keep the Ruby files verb-named —
 
 ## The crawl policy, and why it exists
 
-`configure_crawl.rb` sets two environment defaults, and `crawler.rb` applies them
-before the fetch:
+`configure_crawl.rb` sets three environment defaults, and `crawler.rb` applies
+them before the fetch:
 
 | Variable | Default here | Fetcher default |
 |---|---|---|
 | `W3C_API_USER_AGENT` | names this repository, then the `w3c_api` default | the gem name alone |
 | `RELATON_W3C_FETCH_CONCURRENCY` | `3` | `4` |
+| `RELATON_W3C_GAP` | `0.15` | `0.12` |
 
 api.w3.org is fronted by Cloudflare, whose rate limiting is bimodal: a crawl
 either never trips it or trips it and stays banned. A ban cannot be recovered
 from here. `crawler.rb` wipes `data/` first, so `Relaton::W3c::DataFetcher`
 aborts with `CrawlIncompleteError` rather than commit a half-crawled corpus as a
-mass deletion. Both knobs therefore aim at not tripping the limiter at all,
+mass deletion. The knobs therefore aim at not tripping the limiter at all,
 which is the only outcome that saves a run. Run 33435903404 lost a crawl 14
-minutes in; two of the nine real crawls since 2026-08-20 were banned.
+minutes in; two of the nine unpaced crawls after 2026-08-20 were banned, and
+more bans in November led relaton to add its request pacer.
 
-Both are defaults, not overrides — an operator who sets either keeps their value,
-and a blank value counts as unset. The shared crawler workflow splices
+`RELATON_W3C_GAP` is the minimum time between request starts across the whole
+worker pool. The pacer, not the worker count, sets the crawl time: a crawl makes
+~85k requests, so it takes ~85k × gap. At `0.12` s three crawls finished clean in
+2h51m, and run 48945714764 was banned 67 minutes in at ~7.9 req/s — under the
+6000 per 10 minutes that api.w3.org publishes. `0.15` s is ~6.7 req/s and ~3h33m,
+under the 6-hour Actions cap. Do not go above ~0.22 s, or a clean crawl times out.
+The `Crawl done:` line of the run log prints the gap that the crawl used.
+
+All three are defaults, not overrides — an operator who sets one keeps their
+value, and a blank value counts as unset. The shared crawler workflow splices
 `fetch-command` into a `run:` block, so an override travels as a shell assignment
 prefix.
 
