@@ -36,7 +36,22 @@ RSpec.describe ConfigureCrawl do
       end
     end
 
+    describe "RELATON_W3C_GAP" do
+      it "widens the request gap to 0.15 s" do
+        described_class.apply env
+
+        expect(env["RELATON_W3C_GAP"]).to eq "0.15"
+      end
+    end
+
     describe "an operator override" do
+      it "leaves a request gap that is already set alone" do
+        env["RELATON_W3C_GAP"] = "0.2"
+
+        expect { described_class.apply env }
+          .not_to change { env["RELATON_W3C_GAP"] }
+      end
+
       it "leaves a User-Agent that is already set alone" do
         env["W3C_API_USER_AGENT"] = "acme-mirror/2.0 (+https://acme.example)"
 
@@ -57,11 +72,13 @@ RSpec.describe ConfigureCrawl do
       it "treats a blank value as unset" do
         env["W3C_API_USER_AGENT"] = "   "
         env["RELATON_W3C_FETCH_CONCURRENCY"] = ""
+        env["RELATON_W3C_GAP"] = " "
 
         described_class.apply env
 
         expect(env["W3C_API_USER_AGENT"]).to end_with W3cApi::Hal::DEFAULT_USER_AGENT
         expect(env["RELATON_W3C_FETCH_CONCURRENCY"]).to eq "3"
+        expect(env["RELATON_W3C_GAP"]).to eq "0.15"
       end
     end
   end
