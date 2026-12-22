@@ -53,36 +53,6 @@ contributor:
         language: en
         script: Latn
         content: Caceres
-- role:
-  - type: author
-    description:
-    - content: committee
-  organization:
-    uri:
-    - content: https://www.w3.org
-    name:
-    - content: World Wide Web Consortium
-    subdivision:
-    - name:
-      - content: Devices and Sensors Working Group
-      type: technical-committee
-    abbreviation:
-      content: W3C
-- role:
-  - type: author
-    description:
-    - content: committee
-  organization:
-    uri:
-    - content: https://www.w3.org
-    name:
-    - content: World Wide Web Consortium
-    subdivision:
-    - name:
-      - content: Web Applications Working Group
-      type: technical-committee
-    abbreviation:
-      content: W3C
 language:
 - en
 script:
@@ -115,6 +85,21 @@ relation:
       content: https://www.w3.org/TR/2026/CRD-orientation-event-20261116/
     docidentifier:
     - content: W3C CRD-orientation-event-20261116
+      type: W3C
+      primary: true
+- type: updatedBy
+  description:
+    content: errata
+  bibitem:
+    title:
+    - language: en
+      script: Latn
+      content: Device Orientation and Motion
+    source:
+    - type: src
+      content: https://www.w3.org/TR/2026/CRD-orientation-event-20261221/
+    docidentifier:
+    - content: W3C CRD-orientation-event-20261221
       type: W3C
       primary: true
 series:
