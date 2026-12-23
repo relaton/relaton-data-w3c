@@ -30,6 +30,42 @@ contributor:
     abbreviation:
       content: W3C
 - role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: James
+      surname:
+        language: en
+        script: Latn
+        content: Graham
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Alex
+      surname:
+        language: en
+        script: Latn
+        content: Rudenko
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Maksim
+      surname:
+        language: en
+        script: Latn
+        content: Sadym
+- role:
   - type: author
     description:
     - content: committee
@@ -63,6 +99,19 @@ relation:
       content: https://www.w3.org/TR/webdriver-bidi/
     docidentifier:
     - content: W3C webdriver-bidi
+      type: W3C
+      primary: true
+- type: obsoletes
+  bibitem:
+    title:
+    - language: en
+      script: Latn
+      content: WebDriver BiDi
+    source:
+    - type: src
+      content: https://www.w3.org/TR/2025/WD-webdriver-bidi-20250630/
+    docidentifier:
+    - content: W3C WD-webdriver-bidi-20250630
       type: W3C
       primary: true
 - type: updatedBy

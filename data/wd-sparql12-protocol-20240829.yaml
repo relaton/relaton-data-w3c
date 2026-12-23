@@ -77,6 +77,21 @@ contributor:
         language: en
         script: Latn
         content: Pellissier Tanon
+- role:
+  - type: author
+    description:
+    - content: committee
+  organization:
+    uri:
+    - content: https://www.w3.org
+    name:
+    - content: World Wide Web Consortium
+    subdivision:
+    - name:
+      - content: RDF & SPARQL Working Group
+      type: technical-committee
+    abbreviation:
+      content: W3C
 language:
 - en
 script:
@@ -96,6 +111,19 @@ relation:
       content: https://www.w3.org/TR/sparql12-protocol/
     docidentifier:
     - content: W3C sparql12-protocol
+      type: W3C
+      primary: true
+- type: obsoletes
+  bibitem:
+    title:
+    - language: en
+      script: Latn
+      content: SPARQL 1.2 Protocol
+    source:
+    - type: src
+      content: https://www.w3.org/TR/2024/WD-sparql12-protocol-20240502/
+    docidentifier:
+    - content: W3C WD-sparql12-protocol-20240502
       type: W3C
       primary: true
 - type: updatedBy

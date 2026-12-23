@@ -30,6 +30,30 @@ contributor:
     abbreviation:
       content: W3C
 - role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Reilly
+      surname:
+        language: en
+        script: Latn
+        content: Grant
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Raphael
+      surname:
+        language: en
+        script: Latn
+        content: Kubo da Costa
+- role:
   - type: author
     description:
     - content: committee
@@ -63,6 +87,34 @@ relation:
       content: https://www.w3.org/TR/orientation-event/
     docidentifier:
     - content: W3C orientation-event
+      type: W3C
+      primary: true
+- type: obsoletes
+  bibitem:
+    title:
+    - language: en
+      script: Latn
+      content: DeviceOrientation Event Specification
+    source:
+    - type: src
+      content: https://www.w3.org/TR/2024/WD-orientation-event-20240131/
+    docidentifier:
+    - content: W3C WD-orientation-event-20240131
+      type: W3C
+      primary: true
+- type: updatedBy
+  description:
+    content: errata
+  bibitem:
+    title:
+    - language: en
+      script: Latn
+      content: DeviceOrientation Event Specification
+    source:
+    - type: src
+      content: https://www.w3.org/TR/2024/WD-orientation-event-20240214/
+    docidentifier:
+    - content: W3C WD-orientation-event-20240214
       type: W3C
       primary: true
 series:

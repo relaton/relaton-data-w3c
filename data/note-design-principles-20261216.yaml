@@ -29,6 +29,45 @@ contributor:
     - content: World Wide Web Consortium
     abbreviation:
       content: W3C
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Brian
+      surname:
+        language: en
+        script: Latn
+        content: Kardell
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Jeffrey
+      surname:
+        language: en
+        script: Latn
+        content: Yasskin
+- role:
+  - type: author
+    description:
+    - content: committee
+  organization:
+    uri:
+    - content: https://www.w3.org
+    name:
+    - content: World Wide Web Consortium
+    subdivision:
+    - name:
+      - content: Technical Architecture Group
+      type: technical-committee
+    abbreviation:
+      content: W3C
 language:
 - en
 script:
@@ -48,6 +87,19 @@ relation:
       content: https://www.w3.org/TR/design-principles/
     docidentifier:
     - content: W3C design-principles
+      type: W3C
+      primary: true
+- type: obsoletes
+  bibitem:
+    title:
+    - language: en
+      script: Latn
+      content: Web Platform Design Principles
+    source:
+    - type: src
+      content: https://www.w3.org/TR/2026/NOTE-design-principles-20261212/
+    docidentifier:
+    - content: W3C NOTE-design-principles-20261212
       type: W3C
       primary: true
 - type: updatedBy

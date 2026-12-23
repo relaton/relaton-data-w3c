@@ -30,6 +30,54 @@ contributor:
     abbreviation:
       content: W3C
 - role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Andy
+      surname:
+        language: en
+        script: Latn
+        content: Seaborne
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Ruben
+      surname:
+        language: en
+        script: Latn
+        content: Taelman
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Gregory
+      surname:
+        language: en
+        script: Latn
+        content: Williams
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Thomas
+      surname:
+        language: en
+        script: Latn
+        content: Pellissier Tanon
+- role:
   - type: author
     description:
     - content: committee
@@ -63,6 +111,19 @@ relation:
       content: https://www.w3.org/TR/sparql12-protocol/
     docidentifier:
     - content: W3C sparql12-protocol
+      type: W3C
+      primary: true
+- type: obsoletes
+  bibitem:
+    title:
+    - language: en
+      script: Latn
+      content: SPARQL 1.2 Protocol
+    source:
+    - type: src
+      content: https://www.w3.org/TR/2024/WD-sparql12-protocol-20241113/
+    docidentifier:
+    - content: W3C WD-sparql12-protocol-20241113
       type: W3C
       primary: true
 - type: updatedBy

@@ -30,6 +30,30 @@ contributor:
     abbreviation:
       content: W3C
 - role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Andrei
+      surname:
+        language: en
+        script: Latn
+        content: Popescu
+- role:
+  - type: editor
+  person:
+    name:
+      forename:
+      - language: en
+        script: Latn
+        content: Stephen
+      surname:
+        language: en
+        script: Latn
+        content: Block
+- role:
   - type: author
     description:
     - content: committee
@@ -63,6 +87,21 @@ relation:
       content: https://www.w3.org/TR/orientation-event/
     docidentifier:
     - content: W3C orientation-event
+      type: W3C
+      primary: true
+- type: updatedBy
+  description:
+    content: errata
+  bibitem:
+    title:
+    - language: en
+      script: Latn
+      content: DeviceOrientation Event Specification
+    source:
+    - type: src
+      content: https://www.w3.org/TR/2011/WD-orientation-event-20111201/
+    docidentifier:
+    - content: W3C WD-orientation-event-20111201
       type: W3C
       primary: true
 series:
