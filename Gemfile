@@ -9,6 +9,11 @@ source "https://rubygems.org"
 # `derive_index_v1.rb` derives `index-v1` from.
 gem "relaton", git: "https://github.com/relaton/relaton.git", branch: "main"
 
+# relaton-fetch is the producer side: the shared crawler.yml runs
+# `bundle exec relaton-fetch <dataset>` while this Gemfile names the gem,
+# instead of `bundle exec ruby crawler.rb`. Revert this line to roll back.
+gem "relaton-fetch", git: "https://github.com/relaton/relaton-fetch.git", branch: "main"
+
 # TEMPORARY BRANCH PIN — pubid #339 is merged (2026-08-28) but not released.
 #
 # #339 renames the W3C slug attribute `code` to `number`, with NO alias.
